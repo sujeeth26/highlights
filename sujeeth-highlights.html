@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sujeeth Reddy Sithagari — Highlights</title>
+<style>
+  :root{
+    --ink:#12181B;
+    --paper:#F6F5F1;
+    --panel:#FFFFFF;
+    --line:#E1DED4;
+    --accent:#2F6F5E;   /* deep commerce green */
+    --accent-2:#C77B3B; /* warm copper for data callouts */
+    --muted:#6B6F66;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family: 'Iowan Old Style','Georgia',serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{
+    font-family: 'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding: 0 32px;}
+
+  /* HERO */
+  header{
+    border-bottom:1px solid var(--line);
+    padding:64px 0 40px;
+    background:
+      linear-gradient(180deg, rgba(47,111,94,0.05), rgba(47,111,94,0));
+  }
+  .eyebrow{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.16em;
+    color:var(--accent); font-weight:600; margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(34px,5vw,52px);
+    font-weight:400;
+    letter-spacing:-0.01em;
+    margin-bottom:10px;
+  }
+  .role-line{
+    font-size:19px; color:var(--muted); font-style:italic; margin-bottom:26px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:10px 22px; font-size:14px;
+  }
+  .contact-row a{
+    text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .contact-row a:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* SUMMARY */
+  .summary{
+    padding:44px 0 8px;
+    font-size:18px;
+    max-width:760px;
+    color:#2A2F2C;
+  }
+
+  /* METRIC STRIP — the signature element */
+  .metrics{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    margin:44px 0 8px;
+  }
+  .metric{
+    padding:26px 20px;
+    border-right:1px solid var(--line);
+  }
+  .metric:last-child{border-right:none;}
+  .metric .num{
+    font-size:30px; font-weight:700; color:var(--accent-2);
+  }
+  .metric .label{
+    font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.4;
+  }
+
+  /* SECTIONS */
+  section{padding:48px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .section-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:26px;
+  }
+  .section-head .idx{
+    font-size:12px; color:var(--accent); font-weight:700;
+  }
+  .section-head h2{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.14em;
+    font-weight:600; color:var(--ink);
+    font-family: 'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+  }
+
+  /* EXPERIENCE */
+  .role{
+    display:grid;
+    grid-template-columns:210px 1fr;
+    gap:28px;
+    padding:22px 0;
+  }
+  .role + .role{border-top:1px dashed var(--line);}
+  .role-meta .company{font-weight:600; font-size:17px;}
+  .role-meta .title{color:var(--accent); font-size:14.5px; margin-top:2px;}
+  .role-meta .dates{
+    font-size:12px; color:var(--muted); margin-top:10px;
+  }
+  .role-body ul{list-style:none;}
+  .role-body li{
+    position:relative; padding-left:18px; margin-bottom:11px;
+    font-size:15.3px; color:#282D29;
+  }
+  .role-body li::before{
+    content:'—'; position:absolute; left:0; color:var(--accent-2);
+  }
+  .role-body li b{color:var(--ink); font-weight:700;}
+
+  /* SKILLS */
+  .skill-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:26px 40px;
+  }
+  .skill-cat{border-left:2px solid var(--accent); padding-left:16px;}
+  .skill-cat h3{
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:8px;
+  }
+  .skill-cat p{font-size:14.5px; color:#2A2F2C;}
+
+  /* CERTS + EDU */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:3px;
+    padding:20px 22px;
+  }
+  .card h3{font-size:15px; margin-bottom:12px; font-weight:600;}
+  .card ul{list-style:none;}
+  .card li{
+    font-size:14px; padding:6px 0; border-top:1px solid var(--line); color:#2A2F2C;
+  }
+  .card li:first-child{border-top:none;}
+
+  footer{
+    padding:40px 0 60px; text-align:center;
+    font-size:12.5px; color:var(--muted);
+  }
+
+  @media (max-width:680px){
+    .metrics{grid-template-columns:repeat(2,1fr);}
+    .metric:nth-child(2){border-right:none;}
+    .role{grid-template-columns:1fr;}
+    .skill-grid, .two-col{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Highlights — Product Data Science Manager, Shopify</div>
+    <h1>Sujeeth Reddy Sithagari</h1>
+    <div class="role-line">Data Scientist &amp; AI Engineer — shipping ML that moves product &amp; business metrics at scale</div>
+    <div class="contact-row mono">
+      <a href="mailto:contactsujeethreddysithagari@gmail.com">contactsujeethreddysithagari@gmail.com</a>
+      <a href="tel:+16673794420">+1 (667) 379-4420</a>
+      <a href="https://linkedin.com/in/sujeeth-sithagari" target="_blank" rel="noopener">linkedin.com/in/sujeeth-sithagari</a>
+      <a href="https://github.com/SujeethReddy" target="_blank" rel="noopener">github.com/SujeethReddy</a>
+      <span style="color:var(--muted)">Open to relocate</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="summary">Five-plus years turning large-scale data into product and business decisions — spanning product analytics, experimentation, predictive modeling, and end-to-end ML pipelines. I partner directly with product, engineering, and business stakeholders to lead through data, with a track record of shipping productionized ML that serves millions of users and moves core KPIs.</p>
+</div>
+
+<div class="wrap">
+  <div class="metrics">
+    <div class="metric">
+      <div class="num mono">1.2M</div>
+      <div class="label">daily queries served by a production RAG assistant, sub-180ms latency</div>
+    </div>
+    <div class="metric">
+      <div class="num mono">65%</div>
+      <div class="label">cut in manual review time via LangGraph automation, 500k+ applications/mo</div>
+    </div>
+    <div class="metric">
+      <div class="num mono">120K</div>
+      <div class="label">monthly users served by a geospatial recommendation engine I built</div>
+    </div>
+    <div class="metric">
+      <div class="num mono">3×</div>
+      <div class="label">YoY program growth from a donor-behavior analytics pipeline I led</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-head"><span class="idx mono">01</span><h2>Experience</h2></div>
+
+    <div class="role">
+      <div class="role-meta">
+        <div class="company">Capital One</div>
+        <div class="title">AI Engineer</div>
+        <div class="dates mono">May 2026 — Present<br>McLean, VA (Remote)</div>
+      </div>
+      <div class="role-body">
+        <ul>
+          <li>Shipped a retrieval-augmented assistant serving <b>1.2M daily customer queries</b> at sub-180ms latency, improving response relevance <b>40%</b> across retail banking products.</li>
+          <li>Architected multi-step underwriting automation with LangGraph/LangChain on Kubernetes, cutting analyst review time <b>65%</b> across <b>500k+ applications/month</b> at 99.95% uptime.</li>
+          <li>Owned bias-detection and model-monitoring frameworks across <b>15 production models</b>, ensuring 100% OCC/CFPB compliance while cutting manual audit effort <b>70%</b>.</li>
+          <li>Fine-tuned domain LLMs on Bedrock (RLHF + SFT), lifting query resolution accuracy <b>38%</b> and cutting hallucination rate <b>42%</b> across 2.5M monthly interactions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-meta">
+        <div class="company">WikiCharities</div>
+        <div class="title">Data Scientist</div>
+        <div class="dates mono">Jan 2025 — May 2026<br>McLean, VA (Remote)</div>
+      </div>
+      <div class="role-body">
+        <ul>
+          <li>Led a cross-functional team of analysts and engineers for 1.5 years, setting analytical direction and owning delivery of product-analytics initiatives end-to-end.</li>
+          <li>Built a donor-behavior analytics pipeline (SQL, Pandas, Tableau) across <b>200+ foundation partners</b>, driving a <b>31%</b> increase in collaborative funding and <b>3× YoY</b> program growth.</li>
+          <li>Trained a nonprofit credibility-scoring model on 50,000+ profiles, improving onboarding accuracy <b>44%</b> and cutting fraud-detection time <b>58%</b>.</li>
+          <li>Shipped a geospatial recommendation engine (PostGIS + collaborative filtering) reaching <b>120k monthly users</b> and lifting nonprofit-donor matches <b>37%</b>.</li>
+          <li>Applied NLP (BERT, TF-IDF, spaCy NER) to auto-categorize 35,000 project descriptions, improving tagging accuracy <b>52%</b> and cutting editorial review effort <b>68%</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-meta">
+        <div class="company">Cognizant</div>
+        <div class="title">Programmer Analyst — Healthcare Analytics</div>
+        <div class="dates mono">Jan 2020 — Jul 2023<br>Hyderabad, India</div>
+      </div>
+      <div class="role-body">
+        <ul>
+          <li>Engineered 5+ Informatica ETL workflows standardizing healthcare data across 3 business units, with 10+ SQL validation checks cutting inconsistencies <b>20%</b>.</li>
+          <li>Hardened pipeline scheduling and CI/CD across 4 release cycles, cutting failure rate <b>25%</b> and root-cause resolution to under 2 hours, at 100% validated deployments.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="idx mono">02</span><h2>Technical Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-cat">
+        <h3>Product Analytics</h3>
+        <p>KPI design, metrics research, A/B testing, segmentation, cohort &amp; funnel analysis, data storytelling, stakeholder reporting</p>
+      </div>
+      <div class="skill-cat">
+        <h3>Languages &amp; Frameworks</h3>
+        <p>Python, SQL, Bash, Pandas, NumPy, Polars, FastAPI, asyncio, PyTorch, TensorFlow</p>
+      </div>
+      <div class="skill-cat">
+        <h3>Statistics &amp; ML</h3>
+        <p>Scikit-learn, XGBoost, LightGBM, logistic regression, random forest, collaborative filtering, model evaluation, fairness auditing, RLHF/SFT</p>
+      </div>
+      <div class="skill-cat">
+        <h3>NLP &amp; Generative AI</h3>
+        <p>BERT, TF-IDF, spaCy, NER, text classification, semantic search, RAG, LangChain, LangGraph, Amazon Bedrock, prompt engineering</p>
+      </div>
+      <div class="skill-cat">
+        <h3>Data &amp; Cloud</h3>
+        <p>Informatica PowerCenter, Spark, Airflow, ETL/ELT, dimensional modeling, data governance, AWS SageMaker, MLflow, Azure, Snowflake, DBT</p>
+      </div>
+      <div class="skill-cat">
+        <h3>Visualization &amp; Ops</h3>
+        <p>Tableau, Power BI, Power Query, PostgreSQL, MySQL, PostGIS, OpenSearch, Docker, Kubernetes, Git, CI/CD</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="idx mono">03</span><h2>Education &amp; Certifications</h2></div>
+    <div class="two-col">
+      <div class="card">
+        <h3>University of Maryland, Baltimore County</h3>
+        <ul>
+          <li>MS in Data Science — GPA 3.77</li>
+          <li>Aug 2023 – May 2025</li>
+          <li>ML, Deep Learning, NLP, Statistical Learning, DBMS, Big Data Analytics, Data Warehousing, Cloud Computing, Healthcare Informatics</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Certifications</h3>
+        <ul>
+          <li>Microsoft Certified: Azure AI Engineer Associate (AI-102)</li>
+          <li>AWS Certified Machine Learning Engineer – Associate</li>
+          <li>Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Prepared for the Product Data Science Manager role at Shopify · contactsujeethreddysithagari@gmail.com
+</footer>
+
+</body>
+</html>
